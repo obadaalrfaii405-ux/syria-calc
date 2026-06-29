@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سوريا للحساب - Syria for Calculation</title>
+    <style>
+        /* إعدادات الخطوط والألوان العامة */
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e1e2f, #111119);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 1. تصميم الواجهة الترحيبية */
+        #welcome-screen {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 400px;
+            width: 90%;
+            transition: all 0.5s ease;
+        }
+
+        #welcome-screen h1 {
+            font-size: 2.5rem;
+            color: #00adb5;
+            margin-bottom: 15px;
+        }
+
+        #welcome-screen p {
+            color: #eeeeee;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .enter-btn {
+            background-color: #00adb5;
+            color: #ffffff;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(0, 173, 181, 0.4);
+        }
+
+        .enter-btn:hover {
+            background-color: #008f96;
+            transform: translateY(-2px);
+        }
+
+        /* 2. تصميم الآلة الحاسبة المتطورة */
+        #calculator-screen {
+            display: none; /* مخفية حتى يضغط المستخدم دخول */
+            background: #222831;
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 380px;
+            border: 1px solid #393e46;
+        }
+
+        .calc-header {
+            text-align: center;
+            color: #00adb5;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        #display {
+            width: 100%;
+            height: 75px;
+            background-color: #393e46;
+            border: none;
+            border-radius: 15px;
+            color: #eeeeee;
+            font-size: 2.2rem;
+            text-align: right;
+            padding: 15px;
+            margin-bottom: 20px;
+            outline: none;
+            direction: ltr;
+        }
+
+        /* شبكة الأزرار */
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button.btn {
+            height: 55px;
+            border-radius: 15px;
+            border: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            background-color: #393e46;
+            color: #eeeeee;
+        }
+
+        button.btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ألوان مخصصة للأزرار العلمية والعمليات */
+        button.operator {
+            background-color: #00adb5;
+            color: #ffffff;
+            font-size: 1.6rem; /* تكبير الرموز لتظهر بوضوح */
+        }
+
+        button.scientific {
+            background-color: #2e3842;
+            color: #00adb5;
+            font-size: 1.1rem;
+        }
+
+        button.clear {
+            background-color: #ff2e63;
+            color: #ffffff;
+        }
+
+        button.backspace {
+            background-color: #d65a31;
+            color: #ffffff;
+        }
+
+        button.equal {
+            background-color: #00adb5;
+            color: #ffffff;
+            grid-column: span 2;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-screen">
+        <h1>سوريا للحساب</h1>
+        <p>أهلاً بك في منصتك المتطورة للحسابات العلمية والرياضية.</p>
+        <button class="enter-btn" onclick="enterPlatform()">دخول المنصة</button>
+    </div>
+
+    <div id="calculator-screen">
+        <div class="calc-header">Syria for Calculation</div>
+        <input type="text" id="display" readonly placeholder="0">
+        
+        <div class="buttons-grid">
+            <button class="btn clear" onclick="clearDisplay()">C</button>
+            <button class="btn backspace" onclick="backspace()">⌫</button>
+            <button class="btn scientific" onclick="appendCharacter('(')">(</button>
+            <button class="btn scientific" onclick="appendCharacter(')')">)</button>
+
+            <button class="btn scientific" onclick="appendScientific('Math.sqrt')">√</button>
+            <button class="btn scientific" onclick="appendScientific('Math.sin')">sin</button>
+            <button class="btn scientific" onclick="appendScientific('Math.cos')">cos</button>
+            <button class="btn scientific" onclick="appendPower()">x²</button>
+            
+            <button class="btn" onclick="appendCharacter('7')">7</button>
+            <button class="btn" onclick="appendCharacter('8')">8</button>
+            <button class="btn" onclick="appendCharacter('9')">9</button>
+            <button class="btn operator" onclick="appendCharacter('÷')">÷</button>
+            
+            <button class="btn" onclick="appendCharacter('4')">4</button>
+            <button class="btn" onclick="appendCharacter('5')">5</button>
+            <button class="btn" onclick="appendCharacter('6')">6</button>
+            <button class="btn operator" onclick="appendCharacter('×')">×</button>
+            
+            <button class="btn" onclick="appendCharacter('1')">1</button>
+            <button class="btn" onclick="appendCharacter('2')">2</button>
+            <button class="btn" onclick="appendCharacter('3')">3</button>
+            <button class="btn operator" onclick="appendCharacter('-')">-</button>
+            
+            <button class="btn" onclick="appendCharacter('0')">0</button>
+            <button class="btn" onclick="appendCharacter('.')">.</button>
+            <button class="btn equal" onclick="calculateResult()">=</button>
+            <button class="btn operator" onclick="appendCharacter('+')">+</button>
+        </div>
+    </div>
+
+    <script>
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const calculatorScreen = document.getElementById('calculator-screen');
+        const display = document.getElementById('display');
+
+        // دالة الدخول إلى المنصة
+        function enterPlatform() {
+            welcomeScreen.style.display = 'none';
+            calculatorScreen.style.display = 'block';
+        }
+
+        // دالة إضافة الأرقام والرموز
+        function appendCharacter(char) {
+            if (display.value === '0' || display.value === 'Error') {
+                display.value = char;
+            } else {
+                display.value += char;
+            }
+        }
+
+        // دالة إضافة الجذور والدوال العلمية
+        function appendScientific(func) {
+            let showFunc = (func === 'Math.sqrt') ? '√(' : (func === 'Math.sin') ? 'sin(' : 'cos(';
+            if (display.value === '0' || display.value === 'Error') {
+                display.value = showFunc;
+            } else {
+                display.value += showFunc;
+            }
+        }
+
+        // دالة إضافة الأس التربيعي (x²) ليظهر بشكل جميل ²
+        function appendPower() {
+            if (display.value !== '' && display.value !== 'Error' && display.value !== '0') {
+                display.value += '²';
+            }
+        }
+
+        // دالة زر الحذف خطوة إلى الخلف (Backspace)
+        function backspace() {
+            if (display.value === 'Error' || display.value === 'Infinity') {
+                display.value = '';
+            } else {
+                // إذا كنا نحذف دالة مثل sin( أو cos( نقوم بحذفها كاملة لراحة المستخدم
+                if (display.value.endsWith('sin(') || display.value.endsWith('cos(')) {
+                    display.value = display.value.slice(0, -4);
+                } else if (display.value.endsWith('√(')) {
+                    display.value = display.value.slice(0, -2);
+                } else {
+                    display.value = display.value.slice(0, -1);
+                }
+            }
+        }
+
+        // دالة مسح الشاشة بالكامل
+        function clearDisplay() {
+            display.value = '';
+        }
+
+        // دالة حساب الناتج الإجمالي
+        function calculateResult() {
+            try {
+                let expression = display.value;
+                
+                // هنا السر! نقوم باستبدال الرموز الظاهرية بالرموز البرمجية قبل الحساب
+                expression = expression.replace(/×/g, '*');
+                expression = expression.replace(/÷/g, '/');
+                expression = expression.replace(/²/g, '**2');
+                expression = expression.replace(/sin\(/g, 'Math.sin(');
+                expression = expression.replace(/cos\(/g, 'Math.cos(');
+                expression = expression.replace(/√\(/g, 'Math.sqrt(');
+                
+                // إغلاق الأقواس تلقائياً إذا نسي المستخدم إغلاقها
+                let openBrackets = (expression.match(/\(/g) || []).length;
+                let closeBrackets = (expression.match(/\)/g) || []).length;
+                while (openBrackets > closeBrackets) {
+                    expression += ')';
+                    closeBrackets++;
+                }
+
+                // حساب المعادلة
+                let result = eval(expression);
+                
+                if (result === undefined || isNaN(result)) {
+                    display.value = 'Error';
+                } else {
+                    if (result % 1 !== 0) {
+                        result = parseFloat(result.toFixed(4));
+                    }
+                    display.value = result;
+                }
+            } catch (error) {
+                display.value = 'Error';
+            }
+        }
+    </script>
+</body>
+</html>
